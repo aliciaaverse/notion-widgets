@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Brisbane Weather</title>
+<title>brisbane weather</title>
 
 <style>
 :root {
@@ -107,7 +107,7 @@ h1 {
     <div>
       <h1>Brisbane weather</h1>
       <div class="place">
-        Queensland, Australia
+        queensland, australia
       </div>
     </div>
 
@@ -124,17 +124,17 @@ h1 {
   <section class="details">
 
     <div class="detail">
-      <span class="label">Feels like</span>
+      <span class="label">feels like</span>
       <strong id="feels">--°C</strong>
     </div>
 
     <div class="detail">
-      <span class="label">Humidity</span>
+      <span class="label">humidity</span>
       <strong id="humidity">--%</strong>
     </div>
 
     <div class="detail">
-      <span class="label">Wind</span>
+      <span class="label">wind</span>
       <strong id="wind">-- km/h</strong>
     </div>
 
@@ -148,27 +148,27 @@ h1 {
 
 <script>
 const weatherDescriptions = {
-  0: ["Clear sky", "☀"],
-  1: ["Mainly clear", "🌤"],
-  2: ["Partly cloudy", "⛅"],
-  3: ["Overcast", "☁"],
-  45: ["Fog", "🌫"],
-  48: ["Fog", "🌫"],
-  51: ["Light drizzle", "🌦"],
-  53: ["Drizzle", "🌦"],
-  55: ["Heavy drizzle", "🌧"],
-  61: ["Light rain", "🌦"],
-  63: ["Rain", "🌧"],
-  65: ["Heavy rain", "🌧"],
-  71: ["Light snow", "🌨"],
-  73: ["Snow", "🌨"],
-  75: ["Heavy snow", "❄"],
-  80: ["Rain showers", "🌦"],
-  81: ["Showers", "🌧"],
-  82: ["Heavy showers", "⛈"],
-  95: ["Thunderstorm", "⛈"],
-  96: ["Thunderstorm with hail", "⛈"],
-  99: ["Severe thunderstorm", "⛈"]
+  0: ["clear sky", "☀︎"],
+  1: ["mainly clear", "☀︎☁"],
+  2: ["partly cloudy", "☀︎☁"],
+  3: ["overcast", "☁"],
+  45: ["fog", "ᯓ"],
+  48: ["fog", "ᯓ"],
+  51: ["light drizzle", "⛆"],
+  53: ["drizzle", "⛆"],
+  55: ["heavy drizzle", "⛆"],
+  61: ["light rain", "⛆"],
+  63: ["rain", "⛆"],
+  65: ["heavy rain", "⛆"],
+  71: ["light snow", "❆"],
+  73: ["snow", "❆"],
+  75: ["heavy snow", "❆"],
+  80: ["rain showers", "⛆"],
+  81: ["showers", "⛆"],
+  82: ["heavy showers", "⛆"],
+  95: ["thunderstorm", "⛈"],
+  96: ["thunderstorm with hail", "⛈"],
+  99: ["severe thunderstorm", "⛈"]
 };
 
 async function loadWeather() {
@@ -187,7 +187,7 @@ async function loadWeather() {
     const response = await fetch(url);
 
     if (!response.ok) {
-      throw new Error("Weather service unavailable");
+      throw new Error("weather service unavailable");
     }
 
     const data = await response.json();
@@ -198,7 +198,7 @@ async function loadWeather() {
       ["Current conditions", "☁"];
 
     document.getElementById("temp").textContent =
-      `${Math.round(c.temperature_2m)}°C`;
+      `${Math.round(c.temperature_2m)}°c`;
 
     document.getElementById("condition").textContent =
       info[0];
@@ -222,15 +222,15 @@ async function loadWeather() {
         hour: "2-digit",
         minute: "2-digit"
       }).format(new Date()) +
-      " · Open-Meteo";
+      " · open-meteo";
 
   } catch (error) {
 
     document.getElementById("condition").textContent =
-      "Weather couldn't load. Please try again.";
+      "weather couldn't load. please try again.";
 
     document.getElementById("updated").textContent =
-      "Check your connection or refresh the page.";
+      "check your connection or refresh the page.";
 
   }
 }
